@@ -1,0 +1,26 @@
+<%- include('../../header') %>
+<%- include('../../flash') %>
+
+<h3>Categories</h3>
+<a href="/admin/categories/create" class="btn btn-success mb-3">Add Category</a>
+
+<table class="table table-bordered">
+  <tr>
+    <th>Name</th>
+    <th>Slug</th>
+    <th>Actions</th>
+  </tr>
+
+  <% categories.forEach(cat => { %>
+    <tr>
+      <td><%= cat.name %></td>
+      <td><%= cat.slug %></td>
+      <td>
+        <a href="/admin/categories/<%= cat._id %>/edit" class="btn btn-sm btn-warning">Edit</a>
+        <a href="/admin/categories/<%= cat._id %>/delete" class="btn btn-sm btn-danger">Delete</a>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+
+<%- include('../../footer') %>

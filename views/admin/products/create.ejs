@@ -1,0 +1,33 @@
+<%- include('../../header') %>
+
+<h3>Add Product</h3>
+
+<form method="POST" action="/admin/products" enctype="multipart/form-data">
+  <div class="mb-3">
+    <label>Name</label>
+    <input type="text" name="name" class="form-control" required>
+  </div>
+
+  <div class="mb-3">
+    <label>Category</label>
+    <select name="category" class="form-control" required>
+      <% categories.forEach(c => { %>
+        <option value="<%= c._id %>"><%= c.name %></option>
+      <% }) %>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label>Description</label>
+    <textarea name="description" class="form-control" required></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label>Image</label>
+    <input type="file" name="image" class="form-control">
+  </div>
+
+  <button class="btn btn-success">Save</button>
+</form>
+
+<%- include('../../footer') %>

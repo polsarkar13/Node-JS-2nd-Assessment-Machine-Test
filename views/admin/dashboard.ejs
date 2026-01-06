@@ -1,0 +1,25 @@
+<%- include('../header') %>
+<%- include('../flash') %>
+
+<h3>Admin Dashboard</h3>
+
+<div class="row mb-4">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>Total Products</h5>
+      <h2><%= productCount %></h2>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>Total Categories</h5>
+      <h2><%= categoryCount %></h2>
+    </div>
+  </div>
+</div>
+
+<a href="/admin/products" class="btn btn-primary">Manage Products</a>
+<a href="/admin/categories" class="btn btn-secondary">Manage Categories</a>
+
+<%- include('../footer') %>

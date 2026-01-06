@@ -1,0 +1,32 @@
+<%- include('../../header') %>
+<%- include('../../flash') %>
+
+<h3>Products</h3>
+<a href="/admin/products/create" class="btn btn-success mb-3">Add Product</a>
+
+<table class="table table-bordered">
+  <tr>
+    <th>Name</th>
+    <th>Category</th>
+    <th>Image</th>
+    <th>Actions</th>
+  </tr>
+
+  <% products.forEach(p => { %>
+    <tr>
+      <td><%= p.name %></td>
+      <td><%= p.category?.name %></td>
+      <td>
+        <% if (p.image) { %>
+          <img src="/uploads/<%= p.image %>" width="60">
+        <% } %>
+      </td>
+      <td>
+        <a href="/admin/products/<%= p._id %>/edit" class="btn btn-sm btn-warning">Edit</a>
+        <a href="/admin/products/<%= p._id %>/delete" class="btn btn-sm btn-danger">Delete</a>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+
+<%- include('../../footer') %>

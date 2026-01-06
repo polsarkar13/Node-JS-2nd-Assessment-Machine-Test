@@ -1,0 +1,14 @@
+<%- include('../header') %>
+
+<h2><%= product.name %></h2>
+<p><strong>Category:</strong> <%= product.category?.name %></p>
+
+<% if (product.image) { %>
+  <img src="/uploads/<%= product.image %>" width="300" class="mb-3">
+<% } %>
+
+<p><%= product.description %></p>
+
+<a href="/" class="btn btn-secondary">Back</a>
+
+<%- include('../footer') %>
